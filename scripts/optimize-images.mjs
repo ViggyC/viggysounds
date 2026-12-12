@@ -9,6 +9,10 @@ const COLLECTIONS = {
     directory: path.join(__dirname, "../public/media/cover-art"),
     maxSize: 800,
   },
+  "show-covers": {
+    directory: path.join(__dirname, "../public/media/show-cover-art"),
+    maxSize: 800,
+  },
   photos: {
     directory: path.join(__dirname, "../public/media/photos"),
     maxSize: 1920,

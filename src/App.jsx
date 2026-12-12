@@ -49,6 +49,17 @@ function parseShowDateForSort(dateStr) {
   return Number.isNaN(ms) ? NaN : ms;
 }
 
+function getShowCoverArts(show) {
+  if (Array.isArray(show?.coverArt)) {
+    return show.coverArt.filter(
+      (coverArt) => typeof coverArt === "string" && coverArt.trim(),
+    );
+  }
+  return typeof show?.coverArt === "string" && show.coverArt.trim()
+    ? [show.coverArt]
+    : [];
+}
+
 /**
  * Local midnight on the last calendar day of the event (for past vs upcoming).
  * @returns {Date | null}
@@ -1182,6 +1193,41 @@ export default function App() {
             </div>
           </div>
         </section>
+        <section className="section nextShowSection" id="shows-upcoming">
+          <div className="sectionHeader">
+            <h2>Up next</h2>
+          </div>
+          {upcoming.length > 0 ? (
+            upcoming.slice(0, 1).map((s) => {
+              const coverArts = getShowCoverArts(s);
+              return (
+                <article
+                  key={s.date + s.title}
+                  className={
+                    coverArts.length > 1
+                      ? "nextShowCard nextShowCardMultiple"
+                      : "nextShowCard"
+                  }
+                >
+                  {coverArts.length > 0 ? (
+                    coverArts.map((coverArt, index) => (
+                      <img
+                        key={coverArt}
+                        className="nextShowArtwork"
+                        src={coverArt}
+                        alt={`${s.title || "Upcoming show"} cover art ${index + 1}`}
+                      />
+                    ))
+                  ) : (
+                    <p className="muted">Show artwork coming soon.</p>
+                  )}
+                </article>
+              );
+            })
+          ) : (
+            <p className="muted">No upcoming shows announced. Check back soon.</p>
+          )}
+        </section>
         <section className="section" id="listen">
           <div className="sectionHeader sectionHeaderCentered">
             <h2>Music</h2>
@@ -1293,80 +1339,59 @@ export default function App() {
           />
         </section>
 
-        <section className="section" id="shows-upcoming">
+        <section className="section" id="shows-featured">
           <div className="sectionHeader">
-            <h2>Upcoming Shows</h2>
+            <h2>Featured Shows</h2>
           </div>
-          <div className="showList">
-            {upcoming.map((s) => {
-              const showLink =
-                typeof s.href === "string"
-                  ? s.href.trim()
-                  : typeof s.tickets === "string"
-                    ? s.tickets.trim()
-                    : "";
-
-              return (
-                <div key={s.date + s.title} className="showCard">
-                  <div className="showDate">{formatDate(s.date)}</div>
-                  <div className="showInfo">
-                    <div className="showTitle">{s.title}</div>
-                    <div className="showVenue">
-                      {s.venue} · {s.city}
-                    </div>
-                  </div>
-                  {showLink ? (
-                    <a
-                      className="pillBtn"
-                      href={showLink}
-                      target="_blank"
-                      rel="noreferrer"
-                    >
-                      {s.statusLabel || "Tickets"}
-                    </a>
-                  ) : (
-                    <div className="pillBtn pillBtnDisabled">
-                      {s.statusLabel || "Details"}
-                    </div>
-                  )}
-                </div>
-              );
-            })}
-          </div>
-        </section>
-
-        <section className="section" id="shows-past">
-          <div className="sectionHeader">
-            <h2>Past Shows</h2>
-          </div>
-          <div className="showList">
+          <div className="featuredShowGrid">
             {past.map((s) => {
               const instagramHref =
                 typeof s.instagram === "string" ? s.instagram.trim() : "";
+              const coverArts = getShowCoverArts(s);
               return (
-                <div key={s.date + s.title} className="showCard showCardAlt">
-                  <div className="showDate">{formatDate(s.date)}</div>
-                  <div className="showInfo">
+                <article
+                  key={s.date + s.title}
+                  className="featuredShowCard"
+                >
+                  {coverArts.length > 0 ? (
+                    <div
+                      className={
+                        coverArts.length > 1
+                          ? "featuredShowArtworkList featuredShowArtworkListMultiple"
+                          : "featuredShowArtworkList"
+                      }
+                    >
+                      {coverArts.map((coverArt, index) => (
+                        <img
+                          key={coverArt}
+                          className="featuredShowArtwork"
+                          src={coverArt}
+                          alt={`${s.title || "Show"} cover art ${index + 1}`}
+                          loading="lazy"
+                        />
+                      ))}
+                    </div>
+                  ) : null}
+                  <div className="featuredShowInfo">
+                    <div className="showDate">{formatDate(s.date)}</div>
                     <div className="showTitle">{s.title}</div>
                     <div className="showVenue">
                       {s.venue} · {s.city}
                     </div>
+                    {instagramHref ? (
+                      <a
+                        className="pillBtn pillBtnInstagram"
+                        href={instagramHref}
+                        target="_blank"
+                        rel="noreferrer"
+                        aria-label={`Instagram highlights — ${s.title}`}
+                      >
+                        <SiInstagram className="pillBtnIcon" aria-hidden />
+                        Highlights
+                      </a>
+                    ) : null}
                   </div>
-                  {instagramHref ? (
-                    <a
-                      className="pillBtn pillBtnInstagram"
-                      href={instagramHref}
-                      target="_blank"
-                      rel="noreferrer"
-                      aria-label={`Instagram highlights — ${s.title}`}
-                    >
-                      <SiInstagram className="pillBtnIcon" aria-hidden />
-                      Highlights
-                    </a>
-                  ) : (
-                    <div className="pillBtn pillBtnDisabled">Saved</div>
-                  )}
-                </div>
+                </article>
               );
             })}
           </div>

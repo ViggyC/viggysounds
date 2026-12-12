@@ -847,8 +847,8 @@ a {
   }
 }
 
-/* Extra separation after Past Shows so the Media heading never collides with show cards */
-#shows-past + #media {
+/* Extra separation after Featured Shows so the Media heading has room to breathe */
+#shows-featured + #media {
   margin-top: clamp(2.25rem, 5vw, 3.25rem);
   padding-top: 0.35rem;
 }
@@ -1503,35 +1503,84 @@ a {
 }
 
 
-.showList {
+.nextShowCard {
   display: flex;
-  flex-direction: column;
-  gap: 10px;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
 }
 
-.showCard {
+.nextShowCardMultiple {
+  width: min(100%, 656px);
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  justify-content: center;
+  gap: clamp(8px, 2vw, 16px);
+}
+
+.featuredShowCard:hover {
+  transform: translateY(-1px);
+  border-color: rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.055);
+}
+
+.nextShowArtwork {
+  display: block;
+  min-width: 0;
+  max-width: 100%;
+  width: min(100%, 320px);
+  max-height: 420px;
+  object-fit: contain;
+  border-radius: 12px;
+}
+
+.featuredShowArtworkList {
+  display: grid;
+}
+
+.featuredShowArtworkListMultiple {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.featuredShowGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
+  align-items: start;
+  gap: 16px;
+}
+
+.featuredShowCard {
+  min-width: 0;
+  overflow: hidden;
   border-radius: 18px;
   background: rgba(255, 255, 255, 0.045);
   border: 1px solid rgba(255, 255, 255, 0.12);
-  padding: 14px 14px;
-  display: grid;
-  grid-template-columns: 150px 1fr auto;
-  align-items: center;
-  gap: 14px;
   transition:
     border-color 150ms ease,
     transform 150ms ease,
     background 150ms ease;
 }
 
-.showCard:hover {
-  transform: translateY(-1px);
-  border-color: rgba(255, 255, 255, 0.2);
-  background: rgba(255, 255, 255, 0.055);
+.featuredShowArtwork {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  background: rgba(0, 0, 0, 0.22);
 }
 
-.showCardAlt {
-  background: rgba(255, 255, 255, 0.035);
+.featuredShowInfo {
+  padding: 16px;
+}
+
+.featuredShowInfo .showTitle {
+  margin-top: 8px;
+}
+
+.featuredShowInfo .pillBtn {
+  display: inline-flex;
+  margin-top: 14px;
 }
 
 .showDate {
@@ -2184,10 +2233,6 @@ a {
   .youtubeGrid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .showCard {
-    grid-template-columns: 120px 1fr auto;
-  }
-  /* aspect-ratio handles sizing */
 }
 
 @media (max-width: 560px) {
@@ -2227,10 +2272,4 @@ a {
   .mediaGrid {
     grid-template-columns: 1fr;
   }
-  .showCard {
-    grid-template-columns: 1fr;
-    gap: 10px;
-    align-items: start;
-  }
-  /* aspect-ratio handles sizing */
 }

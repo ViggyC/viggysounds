@@ -58,22 +58,31 @@ export const EPK = {
       brandColor: "#FF0000",
     },
   ],
-  // One list; App splits by date into Shows vs Past Shows.
-  // Optional: `href` + `statusLabel` (tickets), `instagram` (highlights when past).
+  // One list; App features the next upcoming show and moves past shows to Featured Shows.
+  // `coverArt` may be a path or an array of paths; href/statusLabel are for tickets and
+  // instagram links to highlights for past shows.
   shows: [
     {
-      date: "Novenber 28th, 2026",
+      date: "December 30th, 2026",
+      coverArt: [
+        "/media/show-cover-art/Decadence.png",
+        "/media/show-cover-art/Decadence_full.jpg",
+      ],
+    },
+    {
+      date: "November 28th, 2026",
       title: "Support for Costa",
       venue: "Bluebird Theater",
       city: "Denver, CO",
-      tickets:
-        "https://www.etix.com/ticket/p/99177283/debbie-check-wnciteeyewitnessviggy-dipper-denver-larimer-lounge",
+      coverArt:
+        "/media/show-cover-art/Costa_2026_Bluebird_FullSupport_1080x1350.jpg",
     },
     {
       date: "October 31th, 2026",
       title: "Warehouse.Wavs with Whethan",
       venue: "Mission Ballrrom",
       city: "Denver, CO",
+      coverArt: "/media/show-cover-art/Whethan_2026_Mission_4x6.jpg",
       instagram: "https://www.instagram.com/p/DfXv9moj-aE",
     },
     {
@@ -81,6 +90,7 @@ export const EPK = {
       title: "Support for Debbie Check",
       venue: "Larimer Lounge",
       city: "Denver, CO",
+      coverArt: "/media/show-cover-art/Debbie_Final.png",
       instagram: "https://www.instagram.com/p/DecX58yFBWv",
     },
     {
@@ -88,59 +98,27 @@ export const EPK = {
       title: "BRMG",
       venue: "Warehouse",
       city: "Loveland, CO",
+      coverArt: "/media/show-cover-art/WAYLO-flyer-v3-pp_v091426.jpg",
       tickets:
         "https://www.eventbrite.com/e/brmg-presents-waylo-tickets-1997614133648",
       instagram: "https://www.instagram.com/p/Ddm9ozEDjIZ",
-    },
-    {
-      date: "July 10-11, 2026",
-      title: "QForest",
-      venue: "Lake George, CO",
-      city: "Lake George, CO",
-      instagram: "https://www.qforestfestival.com/#lineup",
     },
     {
       date: "July 9th, 2026",
       title: "St. Mary w/ Snaxxx, Edamami + VIGGY",
       venue: "Larimer Lounge",
       city: "Denver, CO",
+      coverArt: "/media/show-cover-art/ST MARY_FLYER_LARIMER_3x4.png",
       instagram: "https://www.instagram.com/p/DayklBrjjCF",
-    },
-    {
-      date: "June 12th, 2026",
-      title: "Middle Earth Presents: Road to Q Forest",
-      venue: "Blackbox Lounge",
-      city: "Denver, CO",
-      instagram: "https://www.instagram.com/p/DZnaEl6ua0b/",
-    },
-    {
-      date: "May 2nd, 2026",
-      title: "DubWub",
-      venue: "River Bar",
-      city: "Denver, CO",
-      instagram: "https://www.instagram.com/p/DYC_DpIjppt",
-    },
-    {
-      date: "April 16th, 2026",
-      title: "Treehouse Set",
-      venue: "Larimer Lounge",
-      city: "Denver, CO",
-      instagram: "https://www.instagram.com/p/DXzcl_lOwNx/",
     },
     {
       date: "2026-03-12",
       title: "MYRIAS & JiLLi w/ Wizzy Wonk + VIGGY",
       venue: "Larimer Lounge",
       city: "Denver, CO",
+      coverArt:
+        "/media/show-cover-art/Myrias_JiLLi_Larimer_Flyer_V4 (Final).png",
       instagram: "https://www.instagram.com/p/DV6fRhkji_U",
-    },
-    {
-      date: "2025-12-18",
-      title:
-        "Ski House presents Bassmass Ft. VIGGY, THUG CITY, Brownee + All Nighter",
-      venue: "Larimer Lounge",
-      city: "Denver, CO",
-      instagram: "https://www.instagram.com/p/DSk5G8_jnAF",
     },
   ],
   youtubeVideos: [
