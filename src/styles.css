@@ -1,4 +1,5 @@
 :root {
+  color-scheme: dark;
   --bg0: #07070b;
   --bg1: #0b0b16;
   --card: rgba(255, 255, 255, 0.06);
@@ -10,6 +11,19 @@
   --accent: #7c3aed;
   --accent2: #22d3ee;
   --shadow: 0 24px 70px rgba(0, 0, 0, 0.55);
+}
+
+html[data-theme="light"] {
+  color-scheme: light;
+  --bg0: #f1f3f8;
+  --bg1: #f7f8fc;
+  --card: rgba(255, 255, 255, 0.82);
+  --card2: #ffffff;
+  --stroke: rgba(28, 36, 54, 0.14);
+  --stroke2: rgba(28, 36, 54, 0.22);
+  --text: #202638;
+  --muted: #596477;
+  --shadow: 0 20px 55px rgba(31, 41, 55, 0.14);
 }
 
 /* Fixed right-side socials column */
@@ -164,6 +178,34 @@
   white-space: nowrap;
 }
 
+.fixedQuickActionsTheme {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 6px 10px;
+  border: 1px solid var(--stroke);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.86rem;
+  font-weight: 850;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.fixedQuickActionsTheme:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.fixedQuickActionsTheme:focus-visible {
+  outline: 2px solid var(--accent2);
+  outline-offset: 2px;
+}
+
 @media (max-width: 640px) {
   .fixedQuickActions {
     gap: 8px;
@@ -173,6 +215,12 @@
   .fixedQuickActionsBtn {
     padding: 6px 8px;
     font-size: 0.82rem;
+  }
+
+  .fixedQuickActionsTheme {
+    min-height: 32px;
+    padding: 5px 8px;
+    font-size: 0.78rem;
   }
 }
 
@@ -1788,7 +1836,7 @@ a {
 
 .mediaGrid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 12px;
 }
 
@@ -1804,7 +1852,7 @@ a {
 .mediaItem.mediaItemPhoto {
   padding: 0;
   position: relative;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 3 / 4;
   background: rgba(0, 0, 0, 0.2);
 }
 
@@ -1842,6 +1890,37 @@ a {
   object-fit: cover;
   border-radius: 12px;
   display: block;
+}
+
+.mediaPagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 16px;
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.mediaPaginationButton {
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text);
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.mediaPaginationButton:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.mediaPaginationButton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
 }
 
 .mediaCaption {
@@ -1908,6 +1987,14 @@ a {
   padding: 12px 12px 14px;
   font-weight: 900;
   letter-spacing: -0.01em;
+  line-height: 1.35;
+  color: var(--text);
+  background: linear-gradient(
+    135deg,
+    rgba(124, 58, 237, 0.14),
+    rgba(34, 211, 238, 0.07)
+  );
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 .footerSection {
@@ -2269,7 +2356,187 @@ a {
   .youtubeGrid {
     grid-template-columns: 1fr;
   }
-  .mediaGrid {
-    grid-template-columns: 1fr;
-  }
+}
+
+html[data-theme="light"] .fixedQuickActions {
+  background: rgba(255, 255, 255, 0.94);
+  border-color: var(--stroke);
+  box-shadow: 0 8px 26px rgba(31, 41, 55, 0.16);
+}
+
+html[data-theme="light"] .fixedQuickActionsBtn:hover {
+  background: rgba(31, 41, 55, 0.06);
+  border-color: var(--stroke);
+}
+
+html[data-theme="light"] .fixedQuickActionsTheme {
+  background: rgba(31, 41, 55, 0.05);
+}
+
+html[data-theme="light"] .fixedQuickActionsTheme:hover {
+  background: rgba(31, 41, 55, 0.1);
+}
+
+html[data-theme="light"] .fixedSocial {
+  background-color: rgba(255, 255, 255, 0.9);
+  border-color: var(--stroke);
+  box-shadow: 0 6px 18px rgba(31, 41, 55, 0.16);
+}
+
+html[data-theme="light"] .hero .linkBtn,
+html[data-theme="light"] .hero .socialChip {
+  color: rgba(245, 246, 255, 0.96);
+  border-color: rgba(255, 255, 255, 0.22);
+}
+
+html[data-theme="light"] .aboutCard {
+  background: rgba(255, 255, 255, 0.88);
+  border-color: var(--stroke);
+  box-shadow: 0 12px 36px rgba(31, 41, 55, 0.1);
+}
+
+html[data-theme="light"] .aboutBody p {
+  color: var(--text);
+}
+
+html[data-theme="light"] .sectionHeader h2,
+html[data-theme="light"] .showDate,
+html[data-theme="light"] .musicGalleryHint,
+html[data-theme="light"] .musicGalleryHint strong,
+html[data-theme="light"] .spotifyCatalogTitle,
+html[data-theme="light"] .spotifyCatalogArtist,
+html[data-theme="light"] .spotifyCatalogHint,
+html[data-theme="light"] .soundcloudCarouselTitle,
+html[data-theme="light"] .soundcloudCarouselHint,
+html[data-theme="light"] .soundcloudCarouselMode,
+html[data-theme="light"] .soundcloudCarouselMode:hover,
+html[data-theme="light"] .soundcloudCarouselSlidePlays,
+html[data-theme="light"] .fieldLabel,
+html[data-theme="light"] .textLink {
+  color: var(--text);
+}
+
+html[data-theme="light"] .featuredShowCard,
+html[data-theme="light"] .mediaItem,
+html[data-theme="light"] .youtubeCard {
+  background: #fff;
+  border-color: var(--stroke);
+  box-shadow: 0 8px 24px rgba(31, 41, 55, 0.08);
+}
+
+html[data-theme="light"] .featuredShowCard:hover,
+html[data-theme="light"] .youtubeCard:hover {
+  background: #fff;
+  border-color: var(--stroke2);
+}
+
+html[data-theme="light"] .filterBtn,
+html[data-theme="light"] .musicChip,
+html[data-theme="light"] .mediaPaginationButton,
+html[data-theme="light"] .soundcloudCarouselNav,
+html[data-theme="light"] .soundcloudCarouselModes,
+html[data-theme="light"] .mediaSlideshowViewport,
+html[data-theme="light"] .mediaSlideshowArrow {
+  background-color: rgba(255, 255, 255, 0.88);
+  border-color: var(--stroke);
+  color: var(--text);
+}
+
+html[data-theme="light"] .filterBtn:hover,
+html[data-theme="light"] .mediaPaginationButton:hover:not(:disabled),
+html[data-theme="light"] .soundcloudCarouselNav:hover:not(:disabled) {
+  background-color: #fff;
+  border-color: var(--stroke2);
+}
+
+html[data-theme="light"] .musicChipSpotify {
+  color: #116329;
+}
+
+html[data-theme="light"] .musicChipSoundcloud {
+  color: #9a3412;
+}
+
+html[data-theme="light"] .musicChipPresave,
+html[data-theme="light"] .musicChipBeatport {
+  color: #5b21b6;
+}
+
+html[data-theme="light"] .musicSpotifyPanel {
+  border-top-color: var(--stroke);
+}
+
+html[data-theme="light"] .musicSpotifyStatus,
+html[data-theme="light"] .musicSpotifyEmpty,
+html[data-theme="light"] .musicSpotifyCode {
+  background: #fff;
+  border-color: var(--stroke);
+  color: var(--muted);
+}
+
+html[data-theme="light"] .musicSpotifyError {
+  background: #fff1f2;
+  border-color: rgba(190, 18, 60, 0.24);
+  color: #9f1239;
+}
+
+html[data-theme="light"] .soundcloudCarouselModeActive {
+  background: rgba(255, 85, 0, 0.16);
+  color: #7c2d12;
+}
+
+html[data-theme="light"] .soundcloudCarouselDot {
+  background: rgba(31, 41, 55, 0.22);
+}
+
+html[data-theme="light"] .soundcloudCarouselDotActive {
+  background: #ff5500;
+}
+
+html[data-theme="light"] .mediaSlideshowDot {
+  background: rgba(31, 41, 55, 0.14);
+  border-color: var(--stroke2);
+}
+
+html[data-theme="light"] .mediaSlideshowDotActive {
+  background: var(--accent2);
+}
+
+html[data-theme="light"] .footerCard {
+  border-color: var(--stroke);
+  box-shadow: 0 12px 36px rgba(31, 41, 55, 0.1);
+}
+
+html[data-theme="light"] .fieldInput,
+html[data-theme="light"] .fieldTextarea {
+  background: #fff;
+  border-color: var(--stroke2);
+  color: var(--text);
+}
+
+html[data-theme="light"] .fieldInput::placeholder,
+html[data-theme="light"] .fieldTextarea::placeholder {
+  color: #778196;
+}
+
+html[data-theme="light"] .fieldInput:focus,
+html[data-theme="light"] .fieldTextarea:focus {
+  background: #fff;
+}
+
+html[data-theme="light"] .formMessageError {
+  color: #9f1239;
+}
+
+html[data-theme="light"] .formMessageSuccess {
+  color: #047857;
+}
+
+html[data-theme="light"] .modal {
+  color: rgba(245, 246, 255, 0.96);
+}
+
+html[data-theme="light"] .modalClose,
+html[data-theme="light"] .modal .textLink {
+  color: rgba(245, 246, 255, 0.96);
 }

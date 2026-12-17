@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
-import { FaPlay, FaLink } from "react-icons/fa";
+import { FaPlay, FaLink, FaMoon, FaSun } from "react-icons/fa";
 import {
   SiBeatport,
   SiInstagram,
@@ -13,6 +13,8 @@ import showPhotos from "./generated/showPhotos.json";
 import yaml from "js-yaml";
 import originalsYamlRaw from "./data/music/originals.yaml?raw";
 import remixesYamlRaw from "./data/music/remixes.yaml?raw";
+
+const SHOW_PHOTOS_PER_PAGE = 3;
 
 /** Same-origin `/api` in dev (Vite proxy); full URL when `VITE_API_BASE_URL` is set. */
 function apiRelativeUrl(path) {
@@ -736,7 +738,7 @@ function SocialsFixed({ items }) {
   );
 }
 
-function FixedQuickActions({ items }) {
+function FixedQuickActions({ items, theme, onThemeToggle }) {
   const [activeHash, setActiveHash] = useState(
     () => window.location.hash || "",
   );
@@ -751,6 +753,20 @@ function FixedQuickActions({ items }) {
 
   return (
     <nav className="fixedQuickActions" aria-label="Quick actions">
+      <button
+        type="button"
+        className="fixedQuickActionsTheme"
+        onClick={onThemeToggle}
+        aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
+        aria-pressed={theme === "light"}
+      >
+        {theme === "dark" ? (
+          <FaSun aria-hidden="true" />
+        ) : (
+          <FaMoon aria-hidden="true" />
+        )}
+        <span>{theme === "dark" ? "Light" : "Dark"}</span>
+      </button>
       {items.map((a) => {
         const href = a.href || "#";
         const isActive =
@@ -770,10 +786,21 @@ function FixedQuickActions({ items }) {
 }
 
 export default function App() {
+  const [theme, setTheme] = useState(() => {
+    try {
+      return window.localStorage.getItem("viggysounds-theme") === "light"
+        ? "light"
+        : "dark";
+    } catch (error) {
+      console.warn("Could not read the saved theme preference.", error);
+      return "dark";
+    }
+  });
   const [activeVideoId, setActiveVideoId] = useState(null);
   const [lightboxPhoto, setLightboxPhoto] = useState(null);
   const [photoSlideIndex, setPhotoSlideIndex] = useState(0);
   const [photoSlidePaused, setPhotoSlidePaused] = useState(false);
+  const [photoPage, setPhotoPage] = useState(0);
   const [musicFilter, setMusicFilter] = useState("original"); // original | remix
   /** Narrow viewports: compact music rows + photo slideshow (grid on wider screens) */
   const musicCompact = useMediaQuery("(max-width: 560px)");
@@ -788,6 +815,15 @@ export default function App() {
   const [contactStatus, setContactStatus] = useState("idle"); // idle | sending | success | error
   const [contactErrorText, setContactErrorText] = useState("");
   const [backendOnline, setBackendOnline] = useState(true);
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    try {
+      window.localStorage.setItem("viggysounds-theme", theme);
+    } catch (error) {
+      console.warn("Could not save the theme preference.", error);
+    }
+  }, [theme]);
 
   async function pingBackend() {
     try {
@@ -856,11 +892,22 @@ export default function App() {
 
   const showPhotosList = showPhotos || [];
   const showPhotoCount = showPhotosList.length;
+  const showPhotoPageCount = Math.ceil(showPhotoCount / SHOW_PHOTOS_PER_PAGE);
+  const paginatedShowPhotos = showPhotosList
+    .slice(
+      photoPage * SHOW_PHOTOS_PER_PAGE,
+      (photoPage + 1) * SHOW_PHOTOS_PER_PAGE,
+    )
+    .map((photo, index) => ({
+      photo,
+      index: photoPage * SHOW_PHOTOS_PER_PAGE + index,
+    }));
 
   useEffect(() => {
     setPhotoSlideIndex((i) =>
       showPhotoCount === 0 ? 0 : Math.min(i, showPhotoCount - 1),
     );
+    setPhotoPage(0);
   }, [showPhotoCount]);
 
   useEffect(() => {
@@ -1163,7 +1210,13 @@ export default function App() {
       </header>
 
       <SocialsFixed items={EPK.socials} />
-      <FixedQuickActions items={EPK.quickActions} />
+      <FixedQuickActions
+        items={EPK.quickActions}
+        theme={theme}
+        onThemeToggle={() =>
+          setTheme((current) => (current === "dark" ? "light" : "dark"))
+        }
+      />
 
       <main className="container main">
         <section className="section" id="about">
@@ -1525,7 +1578,7 @@ export default function App() {
               <>
                 <h5>Click on a photo to expand</h5>
                 <div className="mediaGrid" aria-label="Show photos grid">
-                  {showPhotosList.map((p, idx) => (
+                  {paginatedShowPhotos.map(({ photo: p, index: idx }) => (
                     <button
                       key={p.src + idx}
                       type="button"
@@ -1548,6 +1601,29 @@ export default function App() {
                     </button>
                   ))}
                 </div>
+                {showPhotoPageCount > 1 ? (
+                  <nav className="mediaPagination" aria-label="Show photo pages">
+                    <button
+                      type="button"
+                      className="mediaPaginationButton"
+                      onClick={() => setPhotoPage((page) => page - 1)}
+                      disabled={photoPage === 0}
+                    >
+                      Previous
+                    </button>
+                    <span aria-live="polite">
+                      Page {photoPage + 1} of {showPhotoPageCount}
+                    </span>
+                    <button
+                      type="button"
+                      className="mediaPaginationButton"
+                      onClick={() => setPhotoPage((page) => page + 1)}
+                      disabled={photoPage === showPhotoPageCount - 1}
+                    >
+                      Next
+                    </button>
+                  </nav>
+                ) : null}
               </>
             )
           ) : (

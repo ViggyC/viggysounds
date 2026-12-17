@@ -5,13 +5,13 @@ export const EPK = {
   logo: "media/art/VIGGY_NEW_LOGO.png",
   artistTagline: "Cinematic Bass Music",
   about: {
-    lead: "VIGGY is a force in the underground electronic scene—a Denver-based producer and DJ whose live presence, sold-out support slots, and steadily growing fan base continue to build serious momentum.",
+    lead: "VIGGY is a force in the underground electronic scene: a Denver based producer and DJ whose live presence, sold-out support slots, and steadily growing fan base continue to build serious momentum.",
     paragraphs: [
       [
-        "His music blends cinematic atmosphere with the weight of dubstep, future bass, and trap, creating a sound that feels emotional, immersive, and heavy without ever losing identity. The result is a style that can move a crowd from introspection to impact in a single transition.",
+        "His music blends cinematic atmosphere with dubstep, future bass, trap and classical elements, creating a sound that feels emotional, immersive, and heavy.",
       ],
       [
-        "From reworking iconic film music to commanding rooms with his own original cuts, VIGGY has become known for performances that feel personal, powerful, and impossible to ignore. His Mission Ballroom debut was his biggest show yet—a sold-out night in front of thousands. Every new listener that joins the movement reinforces the same truth: this is an artist on the rise.",
+        "From reworking iconic film music to commanding rooms with orignal records, VIGGY has become known for performances that feel personal, powerful, and impossible to ignore. His Mission Ballroom debut was his biggest show yet—a sold-out night in front of thousands. Every new listener that joins the movement reinforces the same truth: this is an artist on the rise.",
       ],
       [
         "At the center of the project is ",
@@ -75,14 +75,15 @@ export const EPK = {
       venue: "Bluebird Theater",
       city: "Denver, CO",
       coverArt:
-        "/media/show-cover-art/Costa_2026_Bluebird_FullSupport_1080x1350.jpg",
+        "/media/show-cover-art/Costa_2026_Bluebird_FullSupport_1080x1440.jpg",
+      instagram: "https://www.instagram.com/p/DgYC_yOn-dd",
     },
     {
       date: "October 31th, 2026",
       title: "Warehouse.Wavs with Whethan",
       venue: "Mission Ballrrom",
       city: "Denver, CO",
-      coverArt: "/media/show-cover-art/Whethan_2026_Mission_4x6.jpg",
+      coverArt: "/media/show-cover-art/Whethan_2026_Mission.jpg",
       instagram: "https://www.instagram.com/p/DfXv9moj-aE",
     },
     {
@@ -123,32 +124,28 @@ export const EPK = {
   ],
   youtubeVideos: [
     {
-      title: "VIGGY Live @ Mission Ballroom Halloween 2026`",
+      title: "VIGGY Live @ Mission Ballroom Halloween 2026",
       videoId: "SqSP5_dO9e0",
     },
     {
-      title: "VIGGY @ Larimer Lounge FULL SET 10/08/2026",
+      title: "VIGGY Live @ Larimer Lounge 10/08/2026",
       videoId: "7-7mLEimMTs",
     },
     {
-      title: "Basment Rave Management Group 09/18/2026",
+      title: "VIGGY Live @ Basement Rave Management Group 09/18/2026",
       videoId: "QBzhmfxAfLY",
     },
     {
-      title: "Black Box 06/12/2026",
+      title: "VIGGY Live @ Black Box 06/12/2026",
       videoId: "L3NLAukAFTw",
     },
     {
-      title: "Full Live DJ Set @ Larimer Lounge 3/12/2026",
+      title: "VIGGY Live @ Larimer Lounge 3/12/2026",
       videoId: "gJEODcIixys",
     },
     {
-      title: "Full Live Treehouse Show 04/16/2026",
+      title: "VIGGY Live @ Treehouse 04/16/2026",
       videoId: "TabYDiwE0m8",
-    },
-    {
-      title: "Fur Elise",
-      videoId: "PifunwqnrnY",
     },
   ],
   quickActions: [
