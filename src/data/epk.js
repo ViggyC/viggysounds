@@ -63,7 +63,10 @@ export const EPK = {
   // instagram links to highlights for past shows.
   shows: [
     {
-      date: "December 30th, 2026",
+      date: "December 31st, 2026",
+      title: "Decadence NYE 2026",
+      venue: "Colorado Convention Center",
+      city: "Denver, CO",
       coverArt: [
         "/media/show-cover-art/Decadence.png",
         "/media/show-cover-art/Decadence_full.jpg",
