@@ -2390,6 +2390,81 @@ html[data-theme="light"] .fixedSocial {
   box-shadow: 0 6px 18px rgba(31, 41, 55, 0.16);
 }
 
+html[data-theme="light"] .heroOverlay {
+  background:
+    linear-gradient(
+      180deg,
+      rgba(247, 248, 252, 0.62) 0%,
+      rgba(247, 248, 252, 0.74) 58%,
+      rgba(247, 248, 252, 0.94) 88%,
+      var(--bg1) 100%
+    ),
+    radial-gradient(
+      900px 450px at 20% 10%,
+      rgba(124, 58, 237, 0.14),
+      transparent 60%
+    ),
+    radial-gradient(
+      900px 450px at 90% 0%,
+      rgba(34, 211, 238, 0.12),
+      transparent 62%
+    );
+}
+
+html[data-theme="light"] .heroLogo {
+  animation-name: heroLogoFloat, heroLogoGlowLight;
+}
+
+@keyframes heroLogoGlowLight {
+  0%,
+  100% {
+    filter: brightness(0) drop-shadow(0 10px 24px rgba(31, 41, 55, 0.24))
+      drop-shadow(0 0 24px rgba(124, 58, 237, 0.18));
+  }
+
+  50% {
+    filter: brightness(0) drop-shadow(0 14px 32px rgba(31, 41, 55, 0.28))
+      drop-shadow(0 0 34px rgba(34, 211, 238, 0.22));
+  }
+}
+
+html[data-theme="light"] .heroTaglineCinematic .heroTaglineStack {
+  filter: drop-shadow(0 2px 8px rgba(255, 255, 255, 0.75));
+}
+
+html[data-theme="light"] .heroTaglineCinematic .heroTaglineUnder {
+  color: #202638;
+  text-shadow: 0 1px 2px rgba(255, 255, 255, 0.65);
+}
+
+html[data-theme="light"] .heroTaglineCinematic .heroTaglineGradient {
+  background-image: linear-gradient(
+    105deg,
+    #312e81 0%,
+    #6d28d9 24%,
+    #0f766e 48%,
+    #1e3a8a 72%,
+    #312e81 100%
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-theme="light"] .heroLogo {
+    animation: none;
+    transform: none;
+    filter: brightness(0) drop-shadow(0 10px 24px rgba(31, 41, 55, 0.24));
+  }
+
+  html[data-theme="light"] .heroTaglineCinematic .heroTaglineGradient {
+    background: none;
+    color: #202638;
+    -webkit-text-fill-color: #202638;
+    -webkit-background-clip: unset;
+    background-clip: unset;
+    text-shadow: 0 1px 2px rgba(255, 255, 255, 0.65);
+  }
+}
+
 html[data-theme="light"] .hero .linkBtn,
 html[data-theme="light"] .hero .socialChip {
   color: rgba(245, 246, 255, 0.96);
